@@ -1,11 +1,16 @@
 name = "feedback-service"
 main = "worker.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2024-12-01"
 
 # GitHub 配置（所有项目共用一个仓库存储反馈）
 [vars]
 GITHUB_OWNER = "EnthusiastDW"
 GITHUB_REPO = "feedback"
+
+# 速率限制配置（在 worker.js 中配置）
+# - 每个IP每分钟最多 10 次请求
+# - 最大请求体大小 10KB
+# - CORS 白名单需要在代码中配置
 
 # 注意：GITHUB_TOKEN 不要写在这里！
 # 使用命令设置：wrangler secret put GITHUB_TOKEN
