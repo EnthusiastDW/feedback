@@ -12,18 +12,11 @@ const ALLOWED_ORIGINS = [
 // 内存中的速率限制存储 { ip: { count: number, windowStart: number } }
 const rateLimitStore = new Map();
 
-// 定期清理过期的速率限制记录（每5分钟）
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, data] of rateLimitStore.entries()) {
-    if (now - data.windowStart > RATE_LIMIT_WINDOW) {
-      rateLimitStore.delete(ip);
-    }
-  }
-}, 5 * 60 * 1000);
-
 export default {
   async fetch(request, env) {
+    // 清理过期的速率限制记录（在每次请求时检查）
+    cleanupRateLimitStore();
+    
     // 检查来源是否在白名单中（开发环境允许 localhost）
     const origin = request.headers.get('Origin');
     const isAllowedOrigin = !origin || 
@@ -347,4 +340,16 @@ function checkRateLimit(ip) {
   }
   
   return true;
+}
+
+/**
+ * 清理过期的速率限制记录
+ */
+function cleanupRateLimitStore() {
+  const now = Date.now();
+  for (const [ip, data] of rateLimitStore.entries()) {
+    if (now - data.windowStart > RATE_LIMIT_WINDOW) {
+      rateLimitStore.delete(ip);
+    }
+  }
 }
