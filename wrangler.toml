@@ -1,0 +1,11 @@
+name = "feedback-service"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+# GitHub 配置（所有项目共用一个仓库存储反馈）
+[vars]
+GITHUB_OWNER = "EnthusiastDW"
+GITHUB_REPO = "feedback"
+
+# 注意：GITHUB_TOKEN 不要写在这里！
+# 使用命令设置：wrangler secret put GITHUB_TOKEN
