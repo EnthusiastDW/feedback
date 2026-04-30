@@ -1,4 +1,4 @@
-name = "feedback-service"
+name = "feedback"
 main = "worker.js"
 compatibility_date = "2024-12-01"
 
